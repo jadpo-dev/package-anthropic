@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.1.0
+
+- changed package `Anthropic.v2`
+- personal data sent by operation `messages.create`: MessageParam.content to the address its connection gives
+- personal data sent by operation `messages.create`: MessageRequest.system to the address its connection gives
+- personal data sent by operation `messages.stream`: StreamedMessageRequest.system to the address its connection gives
+
+Jadpo 0.7 asks a provider package to say, for every field it sends, whether
+the field can hold personal data. Message content and the system prompt are
+now labelled as personal data, since a prompt holds whatever an app puts in
+it, so an app's personal-data report lists them as sent to Anthropic. The
+other fields sent are labelled as never holding any. What is sent hasn't
+changed. The labels need Jadpo 0.7.
+
 ## 2.0.0
 
 - first release
